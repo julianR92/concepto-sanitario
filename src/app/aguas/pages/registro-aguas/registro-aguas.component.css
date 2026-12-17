@@ -1,0 +1,15 @@
+.aguas-panel {
+  display: block;
+  border: .063rem solid #B5C7E9;
+  border-radius: .5rem;
+  padding: 1.5rem;
+}
+.aguas-panel-titulo {
+  color: #004884;
+  font-weight: 700;
+  margin-bottom: 1rem;
+}
+.aguas-nota {
+  font-size: .875rem;
+  color: #4B4B4B;
+}

@@ -1,0 +1,156 @@
+<general-miga [items]="breadcrumbItems"></general-miga>
+<titulo-tramite [title]="titulo" [subtitle]="subitulo" class="mt-2"></titulo-tramite>
+
+<div class="row mt-4 animate__animated animate__fadeIn" *ngIf="establecimiento as est">
+  <div class="col-12">
+    <h5 class="text-center mt-0">
+      <b>NIT: </b> <span class="text-success">{{ est.nit }}</span> |
+      <b>Inscripcion: </b><span class="text-success">{{ est.inscripcion }}</span>
+    </h5>
+    <h5 class="text-center">
+      <b>Razon Social: </b>
+      <span class="text-success">{{ est.razon_social }}</span>
+    </h5>
+  </div>
+
+  <div class="col-md-10 offset-md-1 mt-4">
+    <div class="aguas-panel">
+      <h6 class="aguas-panel-titulo">Datos del establecimiento</h6>
+      <dl class="row mb-0">
+        <dt class="col-sm-4">Dirección</dt>
+        <dd class="col-sm-8">
+          {{ est.direccion || 'Sin información' }}
+          <span *ngIf="est.complemento_direccion"> - {{ est.complemento_direccion }}</span>
+        </dd>
+        <dt class="col-sm-4">Barrio</dt>
+        <dd class="col-sm-8">{{ est.barrio || 'Sin información' }}</dd>
+        <dt class="col-sm-4">Actividad económica</dt>
+        <dd class="col-sm-8">{{ est.actividad || 'Sin información' }}</dd>
+        <dt class="col-sm-4">Sector</dt>
+        <dd class="col-sm-8">{{ est.sector || 'Sin información' }}</dd>
+        <dt class="col-sm-4">Representante legal</dt>
+        <dd class="col-sm-8">{{ est.representante_legal || 'Sin información' }}</dd>
+      </dl>
+      <p class="aguas-nota mt-3 mb-0">
+        Si algún dato no es correcto, corrígelo en
+        <a routerLink="/establecimientos/actualizar">Actualiza tu información</a>
+        (tendrás que validar tu inscripción de nuevo).
+      </p>
+    </div>
+  </div>
+
+  <div class="col-12 mt-4" *ngIf="isLoading">
+    <loader-gov></loader-gov>
+  </div>
+
+  <ng-container *ngIf="!isLoading">
+    <!-- Registro de aguas -->
+    <div class="col-md-10 offset-md-1 mt-4">
+      <div class="aguas-panel">
+        <div class="d-flex justify-content-between align-items-start flex-wrap">
+          <h6 class="aguas-panel-titulo">Registro de aguas</h6>
+          <span *ngIf="registro as reg" class="aguas-estado" [ngClass]="reg.estado === 'ACTIVA' ? 'aguas-estado-ok' : 'aguas-estado-pendiente'">
+            {{ reg.estado === 'ACTIVA' ? 'Activo' : 'Pendiente: registra al menos un estanque' }}
+          </span>
+        </div>
+
+        <ng-container *ngIf="registro as reg; else sinRegistro">
+          <dl class="row mb-0">
+            <dt class="col-sm-4">Tipo de vigilado</dt>
+            <dd class="col-sm-8">{{ etiqueta('tipos_vigilado', reg.tipo_vigilado) }}</dd>
+            <dt class="col-sm-4">Teléfono del representante</dt>
+            <dd class="col-sm-8">{{ reg.telefono_representante || 'Sin información' }}</dd>
+            <dt class="col-sm-4">Correo para los reportes</dt>
+            <dd class="col-sm-8">{{ reg.correo_reportes || 'El registrado en el establecimiento' }}</dd>
+            <dt class="col-sm-4">Área total de estanques activos</dt>
+            <dd class="col-sm-8">{{ (reg.area_total_m2 ?? 0) | number: '1.0-2' }} m²</dd>
+          </dl>
+          <a routerLink="/establecimientos/aguas/registro" class="btn btn-link px-0 mt-2">Editar datos del registro</a>
+        </ng-container>
+
+        <ng-template #sinRegistro>
+          <p class="mb-3">
+            Para empezar, completa los datos del registro de aguas. Después podrás registrar tus estanques.
+          </p>
+          <a routerLink="/establecimientos/aguas/registro" style="text-decoration: none;">
+            <button type="button" class="btn-govco fill-secundary-btn-govco icon-btn-govco">
+              <span>Completar registro</span>
+              <span class="govco-icon govco-arrow-circle-right" aria-hidden="true"></span>
+            </button>
+          </a>
+        </ng-template>
+      </div>
+    </div>
+
+    <!-- Estanques -->
+    <div class="col-md-10 offset-md-1 mt-4" *ngIf="registro">
+      <div class="aguas-panel">
+        <h6 class="aguas-panel-titulo">Mis estanques</h6>
+
+        <p *ngIf="estanques.length === 0" class="mb-3">
+          Aún no has registrado estanques. Registra cada piscina o estructura similar de tu
+          establecimiento para poder reportar los resultados del laboratorio.
+        </p>
+
+        <div class="table-responsive" *ngIf="estanques.length > 0">
+          <table class="table align-middle aguas-tabla">
+            <thead>
+              <tr>
+                <th>Estanque</th>
+                <th>Tipo y uso</th>
+                <th>Desinfectante</th>
+                <th class="text-end">Área</th>
+                <th>Estado</th>
+                <th></th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr *ngFor="let estanque of estanques" [class.aguas-cerrado]="estanque.estado === 'CERRADO'">
+                <td>
+                  <b>{{ estanque.nombre }}</b>
+                  <div class="aguas-nota">
+                    {{ estanque.cubierta ? 'Cubierta' : 'Descubierta' }}<span *ngIf="estanque.climatizada"> · Climatizada</span><span *ngIf="estanque.aerosolizada"> · Con aerosoles</span>
+                  </div>
+                </td>
+                <td data-label="Tipo y uso">
+                  {{ etiqueta('tipos_estructura', estanque.tipo_estructura) }}
+                  <div class="aguas-nota">{{ etiqueta('usos', estanque.uso) }}</div>
+                </td>
+                <td data-label="Desinfectante">{{ etiqueta('desinfectantes', estanque.desinfectante) }}</td>
+                <td class="text-end text-nowrap" data-label="Área">{{ estanque.area_m2 | number: '1.0-2' }} m²</td>
+                <td data-label="Estado">
+                  <span class="aguas-estado" [ngClass]="estanque.estado === 'ACTIVO' ? 'aguas-estado-ok' : 'aguas-estado-cerrado'">
+                    {{ estanque.estado === 'ACTIVO' ? 'Activo' : (estanque.estado === 'CERRADO' ? 'Cerrado' : 'Cierre temporal') }}
+                  </span>
+                  <div class="aguas-nota" *ngIf="estanque.estado === 'CERRADO'">
+                    {{ estanque.fecha_cierre | date: 'dd/MM/yyyy' }} · {{ estanque.motivo_cierre }}
+                  </div>
+                </td>
+                <td class="text-end text-nowrap">
+                  <ng-container *ngIf="estanque.estado !== 'CERRADO'">
+                    <a [routerLink]="['/establecimientos/aguas/estanques', estanque.id]" class="btn btn-link btn-sm">Editar</a>
+                    <button type="button" class="btn btn-link btn-sm text-danger" (click)="cerrar(estanque)">Cerrar</button>
+                  </ng-container>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <a routerLink="/establecimientos/aguas/estanques/nuevo" style="text-decoration: none;">
+          <button type="button" class="btn-govco outline-secundary-btn-govco icon-btn-govco">
+            <span class="govco-svg govco-plus" aria-hidden="true"></span>
+            <span>Registrar estanque</span>
+          </button>
+        </a>
+        <p class="aguas-nota mt-3 mb-0" *ngIf="estanques.length > 0">
+          El reporte mensual de resultados del laboratorio muy pronto estará disponible
+        </p>
+      </div>
+    </div>
+  </ng-container>
+
+  <div class="col-md-10 offset-md-1 mt-4">
+    <button type="button" class="btn btn-link" (click)="salir()">Salir</button>
+  </div>
+</div>

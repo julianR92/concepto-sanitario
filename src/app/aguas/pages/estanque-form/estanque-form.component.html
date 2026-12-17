@@ -1,0 +1,158 @@
+<general-miga [items]="breadcrumbItems"></general-miga>
+<titulo-tramite [title]="titulo" [subtitle]="subitulo" class="mt-2"></titulo-tramite>
+
+<div class="mt-8" *ngIf="isLoading">
+  <loader-gov></loader-gov>
+</div>
+
+<div class="row mt-4 animate__animated animate__fadeIn" *ngIf="!isLoading && catalogos as cat">
+  <div class="col-12" *ngIf="establecimiento as est">
+    <h5 class="text-center mt-0">
+      <b>NIT: </b> <span class="text-success">{{ est.nit }}</span> |
+      <b>Inscripcion: </b><span class="text-success">{{ est.inscripcion }}</span>
+    </h5>
+    <h5 class="text-center">
+      <b>Razon Social: </b>
+      <span class="text-success">{{ est.razon_social }}</span>
+    </h5>
+  </div>
+
+  <div class="col-md-10 offset-md-1 mt-4">
+    <form class="aguas-panel" [formGroup]="myForm" (ngSubmit)="onSubmit()">
+      <h6 class="aguas-panel-titulo">{{ estanqueId === null ? 'Registrar estanque' : 'Editar estanque' }}</h6>
+      <p class="aguas-nota">
+        Registra cada piscina o estructura similar por separado. Sus características definen qué
+        parámetros debes reportar del laboratorio.
+      </p>
+
+      <div class="row">
+        <div class="col-md-5">
+          <div class="entradas-de-texto-govco m-2">
+            <label for="nombre">Nombre del estanque*</label>
+            <input type="text" id="nombre" placeholder="Ejemplo: Piscina adultos" maxlength="100" formControlName="nombre" />
+            <span *ngIf="mensaje('nombre') as error" class="form-text text-danger">{{ error }}</span>
+          </div>
+        </div>
+        <div class="col-md-3">
+          <div class="entradas-de-texto-govco m-2">
+            <label for="tipo_estructura">Tipo de estructura*</label>
+            <select class="form-select" id="tipo_estructura" formControlName="tipo_estructura">
+              <option value="">Seleccione...</option>
+              <option *ngFor="let opcion of cat.tipos_estructura" [value]="opcion.valor">{{ opcion.etiqueta }}</option>
+            </select>
+            <span *ngIf="mensaje('tipo_estructura') as error" class="form-text text-danger">{{ error }}</span>
+          </div>
+        </div>
+        <div class="col-md-4">
+          <div class="entradas-de-texto-govco m-2">
+            <label for="uso">Uso*</label>
+            <select class="form-select" id="uso" formControlName="uso">
+              <option value="">Seleccione...</option>
+              <option *ngFor="let opcion of cat.usos" [value]="opcion.valor">{{ opcion.etiqueta }}</option>
+            </select>
+            <span *ngIf="mensaje('uso') as error" class="form-text text-danger">{{ error }}</span>
+          </div>
+        </div>
+
+        <div class="col-md-3">
+          <div class="entradas-de-texto-govco m-2">
+            <label for="area_m2">Área de la lámina de agua (m²)*</label>
+            <input type="text" id="area_m2" inputmode="decimal" placeholder="Ejemplo: 120,5" appDecimal="2" formControlName="area_m2" />
+            <span *ngIf="mensaje('area_m2') as error" class="form-text text-danger">{{ error }}</span>
+          </div>
+        </div>
+        <div class="col-md-3">
+          <div class="entradas-de-texto-govco m-2">
+            <label for="volumen_m3">Volumen (m³)</label>
+            <input type="text" id="volumen_m3" inputmode="decimal" placeholder="Ejemplo: 180" appDecimal="2" formControlName="volumen_m3" />
+            <span *ngIf="mensaje('volumen_m3') as error" class="form-text text-danger">{{ error }}</span>
+          </div>
+        </div>
+        <div class="col-md-6">
+          <div class="entradas-de-texto-govco m-2">
+            <label for="desinfectante">Desinfectante*</label>
+            <select class="form-select" id="desinfectante" formControlName="desinfectante">
+              <option value="">Seleccione...</option>
+              <option *ngFor="let opcion of cat.desinfectantes" [value]="opcion.valor">{{ opcion.etiqueta }}</option>
+            </select>
+            <span *ngIf="mensaje('desinfectante') as error" class="form-text text-danger">{{ error }}</span>
+          </div>
+        </div>
+
+        <div class="col-md-4">
+          <div class="entradas-de-texto-govco m-2">
+            <label for="cubierta">¿Es cubierta?*</label>
+            <select class="form-select" id="cubierta" formControlName="cubierta">
+              <option [ngValue]="null">Seleccione...</option>
+              <option [ngValue]="true">Sí</option>
+              <option [ngValue]="false">No</option>
+            </select>
+            <span *ngIf="mensaje('cubierta') as error" class="form-text text-danger">{{ error }}</span>
+          </div>
+        </div>
+        <div class="col-md-4">
+          <div class="entradas-de-texto-govco m-2">
+            <label for="aerosolizada">¿Genera aerosoles (chorros, hidromasaje)?*</label>
+            <select class="form-select" id="aerosolizada" formControlName="aerosolizada">
+              <option [ngValue]="null">Seleccione...</option>
+              <option [ngValue]="true">Sí</option>
+              <option [ngValue]="false">No</option>
+            </select>
+            <span *ngIf="mensaje('aerosolizada') as error" class="form-text text-danger">{{ error }}</span>
+          </div>
+        </div>
+        <div class="col-md-4">
+          <div class="entradas-de-texto-govco m-2">
+            <label for="climatizada">¿Es climatizada?*</label>
+            <select class="form-select" id="climatizada" formControlName="climatizada">
+              <option [ngValue]="null">Seleccione...</option>
+              <option [ngValue]="true">Sí</option>
+              <option [ngValue]="false">No</option>
+            </select>
+            <span *ngIf="mensaje('climatizada') as error" class="form-text text-danger">{{ error }}</span>
+          </div>
+        </div>
+
+        <div class="col-md-4">
+          <div class="entradas-de-texto-govco m-2">
+            <label for="fuente_abastecimiento">Fuente de abastecimiento</label>
+            <select class="form-select" id="fuente_abastecimiento" formControlName="fuente_abastecimiento">
+              <option value="">Seleccione...</option>
+              <option *ngFor="let opcion of cat.fuentes_abastecimiento" [value]="opcion.valor">{{ opcion.etiqueta }}</option>
+            </select>
+            <span *ngIf="mensaje('fuente_abastecimiento') as error" class="form-text text-danger">{{ error }}</span>
+          </div>
+        </div>
+        <div class="col-md-4" *ngIf="esFuenteNatural">
+          <div class="entradas-de-texto-govco m-2">
+            <label for="permiso_captacion">¿Tiene permiso de captación?</label>
+            <select class="form-select" id="permiso_captacion" formControlName="permiso_captacion">
+              <option [ngValue]="null">Seleccione...</option>
+              <option [ngValue]="true">Sí</option>
+              <option [ngValue]="false">No</option>
+            </select>
+            <span *ngIf="mensaje('permiso_captacion') as error" class="form-text text-danger">{{ error }}</span>
+          </div>
+        </div>
+        <div class="col-md-4">
+          <div class="entradas-de-texto-govco m-2">
+            <label for="dosificacion">Dosificación del desinfectante</label>
+            <select class="form-select" id="dosificacion" formControlName="dosificacion">
+              <option value="">Seleccione...</option>
+              <option *ngFor="let opcion of cat.dosificaciones" [value]="opcion.valor">{{ opcion.etiqueta }}</option>
+            </select>
+            <span *ngIf="mensaje('dosificacion') as error" class="form-text text-danger">{{ error }}</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="mt-4">
+        <button type="submit" class="btn-govco outline-secundary-btn-govco icon-btn-govco" [disabled]="guardando">
+          <span class="govco-svg govco-check" aria-hidden="true"></span>
+          <span>{{ guardando ? 'Guardando...' : 'Guardar estanque' }}</span>
+        </button>
+        <a routerLink="/establecimientos/aguas/inicio" class="btn btn-link">Cancelar</a>
+      </div>
+    </form>
+  </div>
+</div>

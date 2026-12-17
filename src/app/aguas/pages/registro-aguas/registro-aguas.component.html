@@ -1,0 +1,77 @@
+<general-miga [items]="breadcrumbItems"></general-miga>
+<titulo-tramite [title]="titulo" [subtitle]="subitulo" class="mt-2"></titulo-tramite>
+
+<div class="mt-8" *ngIf="isLoading">
+  <loader-gov></loader-gov>
+</div>
+
+<div class="row mt-4 animate__animated animate__fadeIn" *ngIf="!isLoading">
+  <div class="col-12" *ngIf="establecimiento as est">
+    <h5 class="text-center mt-0">
+      <b>NIT: </b> <span class="text-success">{{ est.nit }}</span> |
+      <b>Inscripcion: </b><span class="text-success">{{ est.inscripcion }}</span>
+    </h5>
+    <h5 class="text-center">
+      <b>Razon Social: </b>
+      <span class="text-success">{{ est.razon_social }}</span>
+    </h5>
+  </div>
+
+  <div class="col-md-10 offset-md-1 mt-4">
+    <form class="aguas-panel" [formGroup]="myForm" (ngSubmit)="onSubmit()">
+      <h6 class="aguas-panel-titulo">Datos del registro de aguas</h6>
+      <p class="aguas-nota">Los datos del establecimiento y del representante legal ya los tenemos. Solo necesitamos lo siguiente:</p>
+
+      <div class="row">
+        <div class="col-md-4">
+          <div class="entradas-de-texto-govco m-2">
+            <label for="tipo_vigilado">Tipo de vigilado*</label>
+            <select class="form-select" id="tipo_vigilado" formControlName="tipo_vigilado">
+              <option value="">Seleccione...</option>
+              <option *ngFor="let opcion of tiposVigilado" [value]="opcion.valor">{{ opcion.etiqueta }}</option>
+            </select>
+            <span *ngIf="mensaje('tipo_vigilado') as error" class="form-text text-danger">{{ error }}</span>
+          </div>
+        </div>
+        <div class="col-md-4">
+          <div class="entradas-de-texto-govco m-2">
+            <label for="telefono_representante">Teléfono del representante</label>
+            <input
+              type="text"
+              id="telefono_representante"
+              placeholder="Ejemplo: 6076337000"
+              maxlength="10"
+              formControlName="telefono_representante"
+              (keypress)="onlyNumbers($event)"
+            />
+            <span *ngIf="mensaje('telefono_representante') as error" class="form-text text-danger">
+              {{ error === 'Formato incorrecto' ? 'Debe tener entre 7 y 10 números' : error }}
+            </span>
+          </div>
+        </div>
+        <div class="col-md-4">
+          <div class="entradas-de-texto-govco m-2">
+            <label for="correo_reportes">Correo para los reportes</label>
+            <input
+              type="text"
+              id="correo_reportes"
+              placeholder="Ejemplo: contacto@dominio.co"
+              maxlength="100"
+              formControlName="correo_reportes"
+            />
+            <span *ngIf="mensaje('correo_reportes') as error" class="form-text text-danger">{{ error }}</span>
+          </div>
+        </div>
+      </div>
+      <p class="aguas-nota mt-2">Si dejas el correo vacío usaremos el que está registrado en el establecimiento.</p>
+
+      <div class="mt-4">
+        <button type="submit" class="btn-govco outline-secundary-btn-govco icon-btn-govco" [disabled]="guardando">
+          <span class="govco-svg govco-check" aria-hidden="true"></span>
+          <span>{{ guardando ? 'Guardando...' : 'Guardar y continuar' }}</span>
+        </button>
+        <a routerLink="/establecimientos/aguas/inicio" class="btn btn-link">Cancelar</a>
+      </div>
+    </form>
+  </div>
+</div>

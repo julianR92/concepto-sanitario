@@ -7,11 +7,44 @@
 .visitaImg{
   content: url('./../../../../assets/images/solicita-visita.jpg');
 }
+/* Ilustración provisional: reemplazar por la definitiva (aguas.jpg, 2000 x 2000) */
+.aguasImg{
+  content: url('./../../../../assets/images/aguas.svg');
+}
 .cursor{
   cursor: pointer;
 }
 .borderStyle{
   border: .063rem solid #B5C7E9
+}
+/*
+  Cuatro tarjetas por fila: la tarjeta de gov.co toma el ancho de su imagen (hasta 22.75rem)
+  y se sale de la columna. Aquí se ajusta al ancho de la columna, todas con la misma altura
+  y con el texto completo.
+*/
+.tarjeta-govco.vertical-tarjeta-govco {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  max-width: 22.75rem;
+  height: 100%;
+  margin: 0 auto;
+}
+.tarjeta-govco.vertical-tarjeta-govco .container-img-tarjeta-govco {
+  flex: 0 0 16.25rem;
+}
+.tarjeta-govco.vertical-tarjeta-govco .container-img-tarjeta-govco .image-tarjeta-govco {
+  width: 100%;
+  height: 100%;
+}
+.tarjeta-govco.vertical-tarjeta-govco .body-tarjeta-govco {
+  flex: 1 1 auto;
+  height: auto;
+  min-height: 13.125rem;
+}
+.tarjeta-govco.vertical-tarjeta-govco .body-tarjeta-govco p {
+  display: block;
+  overflow: visible;
 }
 @media (max-width: 600px) {
   .mx-xs-2 {

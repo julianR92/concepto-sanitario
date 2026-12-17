@@ -12,6 +12,12 @@ export class ErrorInterceptor implements HttpInterceptor {
   intercept(req: HttpRequest<any>, next: HttpHandler) {
     return next.handle(req).pipe(
       catchError((error: HttpErrorResponse) => {
+        // El módulo de aguas resuelve en pantalla los errores 4xx (401, 403, 404, 409, 422, 429):
+        // necesita el código y el cuerpo de la respuesta, así que se dejan pasar sin alerta global.
+        if (req.url.includes('/aguas/') && error.status >= 400 && error.status < 500) {
+          return throwError(() => error);
+        }
+
         let errorMessage = 'Ocurrió un error desconocido.';
 
         if (error.error instanceof ErrorEvent) {

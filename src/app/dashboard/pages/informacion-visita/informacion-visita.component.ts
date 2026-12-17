@@ -61,11 +61,12 @@ export class InformacionVisitaComponent implements OnDestroy  {
         this.codigoValidator,
       ],
     ],
-    recaptcha: ['', Validators.required],
+    // recaptcha: ['', Validators.required],
   });
 
   codigoValidator(control: FormControl) {
-    const regex = /^IVC\d{6}-\d+$/;
+    // Acepta el radicado anterior (IVC000001-10) y el de consecutivo anual desde 2027 (IVC000001-2027-0001)
+    const regex = /^IVC\d{6}-\d+(-\d+)?$/;
     const valid = regex.test(control.value);
     return valid ? null : { notFormat: true };
   }

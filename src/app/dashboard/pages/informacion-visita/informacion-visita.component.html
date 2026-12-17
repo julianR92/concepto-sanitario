@@ -19,11 +19,11 @@
             type="text"
             id="radicado"
             aria-describedby="note2"
-            placeholder="Ejemplo: IVC000001-10"
+            placeholder="Ejemplo: IVC000001-2027-0001"
             value=""
             #radicado
             formControlName="radicado"
-            msjError="Solo acepta el formato IVC000000-10"
+            msjError="Formatos válidos: IVC000000-10 o IVC000000-2027-0001"
             (input)="toUpperCase($event)"
           />
           <span *ngIf="isValidField('radicado')" class="form-text text-danger">
@@ -32,13 +32,13 @@
         </div>
       </div>
       <div class="w-100"></div>
-      <div class="col-md-4 mt-3 ml-2">
+      <!-- <div class="col-md-4 mt-3 ml-2">
         <re-captcha
           formControlName="recaptcha"
           siteKey="{{ siteKey }}"
           class="mb-3"
         ></re-captcha>
-      </div>
+      </div> -->
       <div class="w-100"></div>
       <div class="col-md-4 mt-5">
         <button

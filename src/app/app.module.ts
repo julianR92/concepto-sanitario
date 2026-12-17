@@ -13,6 +13,7 @@ import { MainModule } from './main/main.module';
 import { HTTP_INTERCEPTORS, provideHttpClient, withInterceptorsFromDi } from '@angular/common/http';
 import { HmacInterceptor } from './interceptors/hmac.interceptors';
 import { ErrorInterceptor } from './interceptors/error.interceptors';
+import { AguasAuthInterceptor } from './interceptors/aguas-auth.interceptors';
 import { ToastrModule } from 'ngx-toastr';
 import { NgxDocViewerModule } from 'ngx-doc-viewer';
 
@@ -37,7 +38,8 @@ registerLocaleData(localeEs);
     {provide: LOCALE_ID,useValue:'es-CO'},
     provideHttpClient(withInterceptorsFromDi()),
     { provide: HTTP_INTERCEPTORS, useClass: HmacInterceptor, multi: true },
-    { provide: HTTP_INTERCEPTORS, useClass: ErrorInterceptor, multi: true }
+    { provide: HTTP_INTERCEPTORS, useClass: ErrorInterceptor, multi: true },
+    { provide: HTTP_INTERCEPTORS, useClass: AguasAuthInterceptor, multi: true }
 
 
   ],

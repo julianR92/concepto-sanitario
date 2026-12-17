@@ -78,6 +78,10 @@ const routes: Routes = [
   {
     path: 'preguntas-validacion', component: QuestionsComponent
   },
+  {
+    path: 'aguas',
+    loadChildren: () => import('../aguas/aguas.module').then(m => m.AguasModule),
+  },
 
   { path: '**', redirectTo: '' },
 ];

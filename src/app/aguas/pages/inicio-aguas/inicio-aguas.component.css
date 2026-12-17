@@ -1,0 +1,73 @@
+.aguas-panel {
+  border: .063rem solid #B5C7E9;
+  border-radius: .5rem;
+  padding: 1.5rem;
+}
+.aguas-panel-titulo {
+  color: #004884;
+  font-weight: 700;
+  margin-bottom: 1rem;
+}
+.aguas-nota {
+  font-size: .875rem;
+  color: #4B4B4B;
+}
+.aguas-tabla th {
+  font-size: .875rem;
+  color: #004884;
+  white-space: nowrap;
+}
+.aguas-cerrado td {
+  color: #737373;
+}
+.aguas-estado {
+  display: inline-block;
+  font-size: .8rem;
+  font-weight: 700;
+  padding: .15rem .6rem;
+  border-radius: 1rem;
+  white-space: nowrap;
+}
+.aguas-estado-ok {
+  color: #06603F;
+  background: #E3F5EC;
+}
+.aguas-estado-pendiente {
+  color: #7A4D00;
+  background: #FFF3D6;
+  white-space: normal;
+}
+.aguas-estado-cerrado {
+  color: #4B4B4B;
+  background: #EDEDED;
+}
+
+/* En celular cada estanque se muestra como una tarjeta en vez de una fila de tabla. */
+@media (max-width: 767px) {
+  .aguas-tabla thead {
+    display: none;
+  }
+  .aguas-tabla tr {
+    display: block;
+    border: .063rem solid #B5C7E9;
+    border-radius: .5rem;
+    padding: .75rem;
+    margin-bottom: .75rem;
+  }
+  .aguas-tabla td {
+    display: block;
+    border: 0;
+    padding: .2rem 0;
+    text-align: left !important;
+    white-space: normal !important;
+  }
+  .aguas-tabla td[data-label]::before {
+    content: attr(data-label) ': ';
+    font-size: .8rem;
+    font-weight: 700;
+    color: #004884;
+  }
+  .aguas-tabla td .aguas-nota {
+    display: inline;
+  }
+}
